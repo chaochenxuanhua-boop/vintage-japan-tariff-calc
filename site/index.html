@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F0ZLS15LNQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F0ZLS15LNQ');
+    document.addEventListener('click', function(e) {
+      var el = e.target && e.target.closest ? e.target.closest('a, button') : null;
+      if (!el || typeof gtag !== 'function') return;
+      var label = (el.textContent || '').trim().slice(0, 60);
+      var href = el.getAttribute('href') || '';
+      if (el.id || (href && href.indexOf('http') === 0)) {
+        gtag('event', 'cta_engagement', {
+          element_id: el.id || 'link',
+          element_text: label,
+          link_url: href,
+          page_path: location.pathname
+        });
+      }
+    });
+  </script>
+  <title>J-Vault | Japan Vintage Condition &amp; Tariff Calculator</title>
+  <meta
+    name="description"
+    content="Decode Japanese guitar, camera, and watch shop condition notes and calculate US landed profit after post-August-2025 de minimis tariffs."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+JP:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Pure White Minimal Navbar -->
+  <header class="site-navbar">
+    <div class="navbar-inner">
+      <div class="navbar-left">
+        <span class="brand-link">
+          <span class="brand-mark" aria-hidden="true">JV</span>
+          <span>J-Vault</span>
+        </span>
+
+        <nav class="nav-tabs" role="tablist" aria-label="Primary Views">
+          <button
+            type="button"
+            class="nav-tab active"
+            role="tab"
+            aria-selected="true"
+            data-tab="tab-decoder"
+            id="btnTabDecoder"
+          >
+            Decoder &amp; Margin
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            role="tab"
+            aria-selected="false"
+            data-tab="tab-radar"
+            id="btnTabRadar"
+          >
+            Deal Radar
+            <span class="seat-count-tag">31/40</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="navbar-right">
+        <label class="fx-inline-field" for="globalFxInput">
+          <span>USD/JPY</span>
+          <input id="globalFxInput" type="number" step="0.1" min="80" max="300" value="152.5" />
+        </label>
+        <button type="button" id="toggleEpnDrawerBtn" class="btn-quiet">
+          <span>ePN: <code id="activeCampidBadge">5339094821</code></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Collapsible eBay Partner Network (ePN) Settings -->
+  <div id="epnConfigDrawer" class="epn-drawer" role="region" aria-label="eBay Partner Network Affiliate Settings">
+    <div class="epn-drawer-inner">
+      <div>
+        <label class="form-label" for="epnCampidInput">ePN Campaign ID (<code>campid</code>)</label>
+        <input id="epnCampidInput" class="form-input mono" type="text" value="5339094821" />
+      </div>
+      <div>
+        <label class="form-label" for="epnCustomidInput">Tracking Sub-ID (<code>customid</code>)</label>
+        <input id="epnCustomidInput" class="form-input mono" type="text" value="jvault-decoder" />
+      </div>
+      <div>
+        <label class="form-label" for="checkoutEndpointInput">Pro Checkout URL (Optional Stripe Link)</label>
+        <input id="checkoutEndpointInput" class="form-input mono" type="url" value="" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="saveEpnConfigBtn" class="btn-primary">Save</button>
+        <button type="button" id="resetEpnConfigBtn" class="btn-quiet">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="workspace-container">
+    <!-- ===================================================================== -->
+    <!-- TAB 1: INSTANT JP LISTING DECODER & US DDP MARGIN CALCULATOR          -->
+    <!-- ===================================================================== -->
+    <section id="tab-decoder" class="tab-panel active" role="tabpanel" aria-labelledby="btnTabDecoder">
+      <div class="page-intro">
+        <h1>Japan Vintage Condition &amp; Tariff Calculator</h1>
+        <p class="page-lead">
+          Decode Japanese shop jargon and calculate US landed profit after post-de-minimis duties.
+        </p>
+      </div>
+
+      <!-- Flat 1-Click Sample Bar Immediately Above the Tool -->
+      <div class="sample-bar" id="presetButtonsContainer">
+        <span class="sample-bar-label">Try sample:</span>
+        <button type="button" class="preset-btn" data-preset="0">
+          <span class="status-dot dot-green"></span>
+          <span>'82 Fender JV Strat</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="6">
+          <span class="status-dot dot-red"></span>
+          <span>'78 Greco LP (Rod Trap)</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="1">
+          <span class="status-dot dot-green"></span>
+          <span>Mamiya 7 II + 80mm</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="5">
+          <span class="status-dot dot-red"></span>
+          <span>Summicron 50/2 (Haze Trap)</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="2">
+          <span class="status-dot dot-green"></span>
+          <span>'94 Rolex 16570 Tritium</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="7">
+          <span class="status-dot dot-red"></span>
+          <span>'66 Omega (Redial Trap)</span>
+        </button>
+      </div>
+
+      <!-- Primary Workspace Immediately Above the Fold -->
+      <div class="workbench-grid">
+        <!-- LEFT COLUMN: INPUTS -->
+        <div class="surface-card">
+          <div class="section-header-row">
+            <h2 class="section-title">Listing &amp; Customs Inputs</h2>
+            <button type="button" id="clearFormBtn" class="btn-quiet">Clear</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="modelQueryInput">Model / Reference (for eBay Sold Comps)</label>
+            <input id="modelQueryInput" class="form-input" type="text" value="Fender JV ST62-65 1982 Japan" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rawJpInput">Japanese Condition Text (Digimart, Map Camera, Jackroad)</label>
+            <textarea id="rawJpInput" class="form-textarea"></textarea>
+          </div>
+
+          <div class="input-row-2">
+            <div class="form-group">
+              <label class="form-label" for="priceJpyInput">JP Price (&yen; JPY)</label>
+              <input id="priceJpyInput" class="form-input mono" type="number" min="0" step="1000" value="198000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="resaleUsdInput">Expected US Sale ($ USD)</label>
+              <input id="resaleUsdInput" class="form-input mono" type="number" min="0" step="10" value="2450" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="htsSelect">US HTS Category</label>
+            <select id="htsSelect" class="form-select">
+              <option value="HTS_9207_ELECTRIC">HTS 9207.90 &mdash; Electric Guitars &amp; Basses (5.0% MFN)</option>
+              <option value="HTS_9202_ACOUSTIC">HTS 9202.90 &mdash; Acoustic Guitars (4.5% MFN)</option>
+              <option value="HTS_9006_CAMERA">HTS 9006.51 &mdash; Camera Bodies (0% MFN + CoO)</option>
+              <option value="HTS_9002_LENS">HTS 9002.11 &mdash; Camera Lenses (2.3% MFN)</option>
+              <option value="HTS_9102_WATCH_STEEL">HTS 9102.21 &mdash; Steel/Titanium Watches (~5.8% + $1.53)</option>
+              <option value="HTS_9101_WATCH_PRECIOUS">HTS 9101.21 &mdash; Gold/Platinum Watches (~4.4% + $2.15)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="originSelect">Country of Manufacture (CBP Taxes Origin)</label>
+            <select id="originSelect" class="form-select">
+              <option value="JP">Japan (MIJ Fender / Mamiya / GS &mdash; 15% Floor)</option>
+              <option value="US_RETURNED">USA Returned (HTS 9801.00.10 Gibson / Fender USA &mdash; 0% Duty)</option>
+              <option value="CH">Switzerland (Rolex / Omega &mdash; 15% CoO + Watch HTS)</option>
+              <option value="DE">Germany / EU (Leica / Zeiss &mdash; 15% Floor)</option>
+              <option value="CN">China (Modern CN Gear &mdash; 37.5% + MFN)</option>
+            </select>
+          </div>
+
+          <div class="input-row-2">
+            <div class="form-group">
+              <label class="form-label" for="carrierSelect">Courier</label>
+              <select id="carrierSelect" class="form-select">
+                <option value="DHL_EXPRESS">DHL Express DDP</option>
+                <option value="FEDEX_PRIORITY">FedEx Priority</option>
+                <option value="UPS_SAVER">UPS Worldwide Saver</option>
+                <option value="EMS_POSTAL_DDP">Japan Post EMS DDP</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="shippingUsdInput">Insured Shipping ($)</label>
+              <input id="shippingUsdInput" class="form-input mono" type="number" min="0" step="5" value="185" />
+            </div>
+          </div>
+
+          <div class="input-row-2">
+            <div class="form-group">
+              <label class="form-label" for="marketplaceSelect">Resale Venue Fee</label>
+              <select id="marketplaceSelect" class="form-select">
+                <option value="EBAY_US">eBay US (13.25% + $0.40)</option>
+                <option value="REVERB_US">Reverb Preferred (8.19%)</option>
+                <option value="CHRONO24_US">Chrono24 Escrow (6.50%)</option>
+                <option value="DIRECT_WIRE">Direct / Stripe (2.90%)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fxSpreadInput">FX Spread (%)</label>
+              <input id="fxSpreadInput" class="form-input mono" type="number" min="0" max="6" step="0.1" value="1.5" />
+            </div>
+          </div>
+
+          <label class="toggle-row" for="includeRepairsToggle">
+            <input id="includeRepairsToggle" type="checkbox" checked />
+            <span>Auto-deduct estimated CLA / repair reserve from net profit</span>
+          </label>
+        </div>
+
+        <!-- RIGHT COLUMN: CLEAN APPRAISAL & MARGIN RESULTS -->
+        <div class="card-stack">
+          <div id="verdictBanner" class="verdict-banner verdict-green">
+            <div>
+              <div id="verdictEyebrow" class="verdict-eyebrow">Condition Verdict</div>
+              <h2 id="verdictHeadline" class="verdict-headline">Evaluating listing...</h2>
+            </div>
+            <div class="severity-pills">
+              <span class="sev-pill green" id="countGreenPill">0 Bonus</span>
+              <span class="sev-pill amber" id="countAmberPill">0 Serviceable</span>
+              <span class="sev-pill red" id="countRedPill">0 Dealbreakers</span>
+            </div>
+          </div>
+
+          <!-- Highlighted Japanese Text -->
+          <div class="surface-card">
+            <div class="section-header-row">
+              <h3 class="section-title">Highlighted Condition Text</h3>
+              <span id="conditionScoreBadge" class="mono" style="font-size:0.8rem; color:var(--ink-muted);">Score: 92/99</span>
+            </div>
+            <div class="legend-bar">
+              <span><i class="status-dot dot-green"></i> Collector Bonus / Benign</span>
+              <span><i class="status-dot dot-amber"></i> Serviceable (Factor CLA)</span>
+              <span><i class="status-dot dot-red"></i> Dealbreaker Defect</span>
+            </div>
+            <div id="annotatedJpContainer" class="annotated-box"></div>
+            <div id="numericSpecsContainer" class="numeric-specs-row"></div>
+          </div>
+
+          <!-- Landed Cost & Profit Summary -->
+          <div class="surface-card">
+            <div class="section-header-row">
+              <h3 class="section-title">US Landed Cost &amp; Net Margin</h3>
+              <span id="entryTypeBadge" class="mono" style="font-size:0.76rem; color:var(--ink-muted);"></span>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">US Landed Cost</div>
+                <div id="kpiLandedCost" class="kpi-value">$0.00</div>
+                <div id="kpiLandedSub" class="kpi-sub">Item + Duty + Shipping</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">True Net Profit</div>
+                <div id="kpiNetProfit" class="kpi-value val-positive">+$0.00</div>
+                <div id="kpiProfitSub" class="kpi-sub">After venue fees</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Net ROI</div>
+                <div id="kpiNetRoi" class="kpi-value val-positive">0.0%</div>
+                <div id="kpiMarginSub" class="kpi-sub">Sale margin: 0%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Max Bid (20% ROI)</div>
+                <div id="kpiMaxBidJpy" class="kpi-value val-gold">&yen;0</div>
+                <div class="kpi-sub">Safe ceiling in JPY</div>
+              </div>
+            </div>
+
+            <div class="comps-action-bar">
+              <div>
+                <div style="font-weight:600; font-size:0.88rem; color:var(--ink-heading);">Verify US Sold Prices</div>
+                <div style="font-size:0.77rem; color:var(--ink-muted);">
+                  Completed comps via ePN <code>campid=<span id="inlineCampidLabel">5339094821</span></code>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <a
+                  id="ebaySoldCompsLink"
+                  href="https://www.ebay.com/sch/i.html?_nkw=Fender+JV&amp;LH_Sold=1&amp;LH_Complete=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-ebay-comps"
+                >
+                  <span>eBay Sold Comps</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8"></path>
+                  </svg>
+                </a>
+                <a
+                  id="secondaryCompsLink"
+                  href="https://reverb.com/price-guide"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary-comp"
+                >
+                  Reverb Sold Guide
+                </a>
+              </div>
+            </div>
+
+            <!-- Collapsible Detailed Waterfall Breakdown -->
+            <details class="clean-disclosure" open>
+              <summary>
+                <span>View Tariff &amp; Fee Breakdown</span>
+                <span style="font-size:0.78rem; color:var(--ink-muted);">Post-Aug-2025 CBP Rules</span>
+              </summary>
+              <div id="originRuleCallout" class="rule-callout"></div>
+              <table class="waterfall-table" aria-label="US Landed Cost and Net Profit Breakdown">
+                <tbody id="waterfallTableBody"></tbody>
+              </table>
+            </details>
+          </div>
+
+          <!-- Decoded Phrase Explanations -->
+          <div class="surface-card">
+            <div class="section-header-row" style="margin-bottom:8px;">
+              <h3 class="section-title">Decoded Jargon (<span id="matchedCountLabel">0</span>)</h3>
+            </div>
+            <div id="decodedCardsContainer" class="decoded-cards-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Below-the-Fold Collapsible Reference Dictionary -->
+      <section class="surface-card dictionary-explorer" aria-labelledby="dictExplorerTitle">
+        <details class="clean-disclosure" style="margin-top:0; border-top:none; padding-top:0;">
+          <summary>
+            <h3 id="dictExplorerTitle" class="section-title">Browse All Japanese Specialist Phrases</h3>
+            <span id="dbStatsBadge" class="mono" style="font-size:0.78rem; color:var(--ink-muted);">87 Rules Loaded</span>
+          </summary>
+          <div class="dict-filter-bar">
+            <input
+              id="dictSearchInput"
+              class="form-input"
+              style="max-width:300px;"
+              type="search"
+              aria-label="Search Japanese or English specialist phrase"
+              value=""
+            />
+            <select id="dictCategoryFilter" class="form-select" style="max-width:200px;" aria-label="Filter by category">
+              <option value="ALL">All Categories (87)</option>
+              <option value="guitars">Guitars (30)</option>
+              <option value="cameras">Cameras &amp; Lenses (29)</option>
+              <option value="watches">Watches (28)</option>
+            </select>
+            <select id="dictSeverityFilter" class="form-select" style="max-width:220px;" aria-label="Filter by severity">
+              <option value="ALL">All Grades</option>
+              <option value="GREEN">Collector Bonus / Benign</option>
+              <option value="AMBER">Serviceable</option>
+              <option value="RED">Dealbreaker Defect</option>
+            </select>
+          </div>
+          <div id="dictExplorerGrid" class="dict-grid"></div>
+        </details>
+      </section>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: CURATED DEAL RADAR + $49/MO PRO SNIPER WAITLIST (40 SEATS CAP) -->
+    <!-- ===================================================================== -->
+    <section id="tab-radar" class="tab-panel" role="tabpanel" aria-labelledby="btnTabRadar">
+      <div class="page-intro">
+        <h1>Curated Cross-Border Deal Radar</h1>
+        <p class="page-lead">
+          Pre-screened Tokyo specialist listings with hidden defects filtered out automatically.
+        </p>
+      </div>
+
+      <div class="radar-top-bar">
+        <div class="radar-filter-pills" id="radarFilterBar">
+          <button type="button" class="filter-pill active" data-rfilter="ALL">All (8)</button>
+          <button type="button" class="filter-pill" data-rfilter="SNIPER_BUY">Verified Spreads (5)</button>
+          <button type="button" class="filter-pill" data-rfilter="DO_NOT_BUY_TRAP">Filtered Traps (3)</button>
+          <button type="button" class="filter-pill" data-rfilter="guitars">Guitars</button>
+          <button type="button" class="filter-pill" data-rfilter="cameras">Cameras</button>
+          <button type="button" class="filter-pill" data-rfilter="watches">Watches</button>
+        </div>
+      </div>
+
+      <div id="radarDealsGrid" class="deals-grid"></div>
+
+      <!-- $49/mo Pro Sniper Alert Waitlist / Checkout CTA (Capped at 40 Seats) -->
+      <section class="waitlist-section" id="proWaitlistSection" aria-labelledby="proCtaHeading">
+        <div class="waitlist-grid">
+          <div>
+            <span class="sev-pill amber" style="display:inline-block; margin-bottom:8px;">
+              Capped at 40 Active Dealer Seats
+            </span>
+            <h2 id="proCtaHeading" style="font-size:1.4rem;">Pro Sniper Alert Feed</h2>
+            <div class="price-tag-large">
+              $49 <span>/ month</span>
+            </div>
+
+            <div class="seat-meter-inline">
+              <div class="mono" style="display:flex; justify-content:space-between; font-size:0.78rem;">
+                <span>Active Roster</span>
+                <span>31 / 40 seats claimed (9 open)</span>
+              </div>
+              <div class="seat-progress-track" aria-hidden="true">
+                <div class="seat-progress-fill"></div>
+              </div>
+              <div style="font-size:0.78rem; color:var(--ink-muted);">
+                Vintage items are one-of-one; capping membership at 40 dealers keeps spreads from getting bid away immediately.
+              </div>
+            </div>
+
+            <ul class="feature-checklist">
+              <li>
+                <span class="status-dot dot-green" style="margin-top:7px;"></span>
+                <span><strong>5-Minute Tokyo Checks:</strong> Digimart, Ishibashi, Map Camera, Kitamura, Jackroad, and Komehyo monitored ahead of proxy sites.</span>
+              </li>
+              <li>
+                <span class="status-dot dot-green" style="margin-top:7px;"></span>
+                <span><strong>Automatic Trap Filtering:</strong> Balsam separation, optical haze, redials, and maxed truss rods suppressed automatically.</span>
+              </li>
+              <li>
+                <span class="status-dot dot-green" style="margin-top:7px;"></span>
+                <span><strong>Ready-to-Bid DDP Numbers:</strong> Instant Discord, Telegram, or Email alerts with net profit and 1-click eBay Sold Comps.</span>
+              </li>
+            </ul>
+          </div>
+
+          <form id="proWaitlistForm" class="waitlist-form-pane">
+            <h3 class="section-title" style="margin-bottom:14px;">Reserve Seat #32 of 40</h3>
+
+            <div class="form-group">
+              <label class="form-label" for="wlEmail">Email address *</label>
+              <input id="wlEmail" class="form-input" type="email" required value="" />
+            </div>
+
+            <div class="input-row-2">
+              <div class="form-group">
+                <label class="form-label" for="wlChannel">Discord or Telegram</label>
+                <input id="wlChannel" class="form-input" type="text" value="" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="wlMinProfit">Minimum Net Profit</label>
+                <select id="wlMinProfit" class="form-select">
+                  <option value="300">$300+ / flip</option>
+                  <option value="500" selected>$500+ / flip</option>
+                  <option value="1000">$1,000+ / flip</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Categories</span>
+              <div style="display:grid; gap:8px;">
+                <label class="toggle-row" style="background:#FFFFFF; padding:8px 10px;">
+                  <input type="checkbox" name="wlVertical" value="guitars" checked />
+                  <span>Guitars (JV / MIJ / USA Returned 0% Duty)</span>
+                </label>
+                <label class="toggle-row" style="background:#FFFFFF; padding:8px 10px;">
+                  <input type="checkbox" name="wlVertical" value="cameras" checked />
+                  <span>Cameras &amp; Lenses (Leica / Medium Format)</span>
+                </label>
+                <label class="toggle-row" style="background:#FFFFFF; padding:8px 10px;">
+                  <input type="checkbox" name="wlVertical" value="watches" checked />
+                  <span>Watches (Tritium / Grand Seiko / Neo-Vintage)</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:11px; font-size:0.9rem;">
+              Reserve $49/mo Pro Seat
+            </button>
+            <div style="font-size:0.75rem; color:var(--ink-muted); text-align:center; margin-top:8px;">
+              No charge until your private Discord or email alert feed is provisioned.
+            </div>
+
+            <div id="waitlistSuccessBox" class="waitlist-success" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>J-Vault &mdash; Post-Aug-2025 US 19 U.S.C. &sect; 1321 De Minimis Repeal &amp; HTS 90/91/92/9801 Calculator</span>
+    <span>Qualifying eBay Partner Network Sold Comps searches may earn an affiliate commission.</span>
+  </footer>
+
+  <script src="./data/jargon_bundle.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
